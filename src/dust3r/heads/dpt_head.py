@@ -215,6 +215,7 @@ class DPTPts3dPose(nn.Module):
             pose_token = x[-1][:, 0].clone()
             token = x[-1][:, 1:]
             with torch.cuda.amp.autocast(enabled=True):
+            #with torch.cuda.amp.autocast(enabled=False):
                 pose = self.pose_head(pose_token)
 
             token_cross = token.clone()
@@ -224,6 +225,7 @@ class DPTPts3dPose(nn.Module):
             x_cross = x[:-1] + [token_cross]
 
         with torch.cuda.amp.autocast(enabled=True):
+        #with torch.cuda.amp.autocast(enabled=False):
             self_out = checkpoint(
                 self.dpt_self,
                 x,
